@@ -13,6 +13,7 @@ __pycache__/
 
 # Staging / temporary ingestion files
 artifacts/*.tmp
+artifacts/fastembed_cache/
 
 # OS / IDE files
 .DS_Store

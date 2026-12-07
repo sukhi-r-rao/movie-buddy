@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -31,8 +32,22 @@ def load_embedding_model(
     model_name: str = MODEL_NAME,
     local_files_only: bool = False,
 ) -> TextEmbedding:
-    """Load fastembed ONNX TextEmbedding model on CPU."""
-    return TextEmbedding(model_name=model_name, local_files_only=local_files_only)
+    """Load fastembed ONNX TextEmbedding model on CPU, falling back to download if uncached."""
+    cache_dir = os.getenv("FASTEMBED_CACHE_PATH", "").strip() or None
+    if local_files_only:
+        try:
+            return TextEmbedding(
+                model_name=model_name,
+                cache_dir=cache_dir,
+                local_files_only=True,
+            )
+        except Exception:
+            pass
+    return TextEmbedding(
+        model_name=model_name,
+        cache_dir=cache_dir,
+        local_files_only=False,
+    )
 
 
 def encode_query(query: str, model: TextEmbedding) -> np.ndarray:
