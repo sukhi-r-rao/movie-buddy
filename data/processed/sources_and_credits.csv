@@ -1,0 +1,6 @@
+item,credit
+Movie and series data,This product uses the TMDB API but is not endorsed or certified by TMDB. https://www.themoviedb.org
+Where to watch data,"Streaming availability provided by JustWatch, via TMDB. https://www.justwatch.com"
+Embedding model,BAAI/bge-small-en-v1.5 (MIT licence)
+Use,"Educational, non commercial. Do not sell this data. Legal platforms only, no piracy links."
+Freshness,Streaming availability changes monthly. Check the as_of column.

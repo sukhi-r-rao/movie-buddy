@@ -1,0 +1,209 @@
+{
+  "snapshot_date": "2026-11-21",
+  "snapshot_dates": [
+    "2026-11-21"
+  ],
+  "row_counts": {
+    "titles": 3000,
+    "movies": 2477,
+    "series": 523,
+    "where_to_watch": 8886,
+    "data_dictionary": 46,
+    "sources_and_credits": 5
+  },
+  "vocabularies": {
+    "languages": [
+      "English",
+      "French",
+      "Hindi",
+      "Japanese",
+      "Kannada",
+      "Korean",
+      "Malayalam",
+      "Spanish",
+      "Tamil",
+      "Telugu"
+    ],
+    "industries": [
+      "Bollywood",
+      "French",
+      "Hollywood and English",
+      "Japanese",
+      "Kollywood",
+      "Korean",
+      "Mollywood",
+      "Sandalwood",
+      "Spanish",
+      "Tollywood"
+    ],
+    "eras": [
+      "1930s",
+      "1940s",
+      "1950s",
+      "1960s",
+      "1970s",
+      "1980s",
+      "1990s",
+      "2000s",
+      "2010s",
+      "2020s"
+    ],
+    "length_buckets": [
+      "1.5 to 2 hrs",
+      "2 to 2.5 hrs",
+      "Episodes 30 to 50 min",
+      "Long episodes (over 50 min)",
+      "Over 2.5 hrs",
+      "Short episodes (under 30 min)",
+      "Under 1.5 hrs"
+    ],
+    "moods": [
+      "Chilling",
+      "Comforting",
+      "Dark",
+      "Epic",
+      "Feel good",
+      "Funny",
+      "Heartbreaking",
+      "Hopeful",
+      "Mind bending",
+      "Nostalgic",
+      "Romantic",
+      "Tense",
+      "Thought provoking"
+    ],
+    "themes": [
+      "College life",
+      "Coming of age",
+      "Crime and mystery",
+      "Family",
+      "Female lead",
+      "First love",
+      "Friendship",
+      "Mental health",
+      "Music",
+      "Mythology and folklore",
+      "Revenge",
+      "Road trip",
+      "Self discovery",
+      "Small town",
+      "Social issues",
+      "Sports",
+      "Superheroes",
+      "Survival",
+      "Time travel",
+      "Underdog"
+    ],
+    "genres": [
+      "Action",
+      "Action & Adventure",
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Family",
+      "Fantasy",
+      "History",
+      "Horror",
+      "Kids",
+      "Music",
+      "Mystery",
+      "News",
+      "Reality",
+      "Romance",
+      "Sci-Fi & Fantasy",
+      "Science Fiction",
+      "Soap",
+      "TV Movie",
+      "Talk",
+      "Thriller",
+      "War",
+      "War & Politics",
+      "Western"
+    ],
+    "intensities": [
+      "Heavy",
+      "Light",
+      "Medium"
+    ],
+    "watch_with": [
+      "Alone",
+      "Anyone",
+      "Date",
+      "Family",
+      "Friends"
+    ],
+    "content_notes": [
+      "Adults only (A)",
+      "Drugs",
+      "Gore",
+      "Sexual content",
+      "Suicide or self harm",
+      "Violence"
+    ],
+    "certifications": [
+      "A",
+      "U",
+      "U/A 13+",
+      "U/A 16+",
+      "U/A 7+",
+      "UA",
+      "Unknown"
+    ],
+    "access_types": [
+      "Buy",
+      "Free",
+      "Free with ads",
+      "Rent",
+      "Subscription"
+    ],
+    "platform_groups": [
+      "Amazon (rent or buy)",
+      "Amazon Prime Video",
+      "Apple TV",
+      "Apple TV add on",
+      "Crunchyroll",
+      "Google Play Movies",
+      "Hungama Play",
+      "JioHotstar",
+      "Lionsgate Play",
+      "MUBI",
+      "MX Player",
+      "ManoramaMAX",
+      "Netflix",
+      "Other",
+      "Prime Video add on",
+      "ShemarooMe",
+      "SonyLIV",
+      "Sun NXT",
+      "Vi Movies and TV",
+      "YouTube",
+      "ZEE5",
+      "aha"
+    ]
+  },
+  "credits": [
+    {
+      "item": "Movie and series data",
+      "credit": "This product uses the TMDB API but is not endorsed or certified by TMDB. https://www.themoviedb.org"
+    },
+    {
+      "item": "Where to watch data",
+      "credit": "Streaming availability provided by JustWatch, via TMDB. https://www.justwatch.com"
+    },
+    {
+      "item": "Embedding model",
+      "credit": "BAAI/bge-small-en-v1.5 (MIT licence)"
+    },
+    {
+      "item": "Use",
+      "credit": "Educational, non commercial. Do not sell this data. Legal platforms only, no piracy links."
+    },
+    {
+      "item": "Freshness",
+      "credit": "Streaming availability changes monthly. Check the as_of column."
+    }
+  ]
+}

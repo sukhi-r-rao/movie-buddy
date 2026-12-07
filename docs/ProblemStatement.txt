@@ -1,0 +1,211 @@
+================================================================================
+                              MOVIE BUDDY
+                           Problem Statement
+================================================================================
+
+Document date : 2026-12-07
+Project       : Movie Buddy - vibe-based movie and series recommender for India
+
+
+--------------------------------------------------------------------------------
+1. BACKGROUND
+--------------------------------------------------------------------------------
+
+Viewers in India have a large catalogue of movies and series spread across many
+streaming platforms and languages. Choosing what to watch is hard because:
+
+  - People think in moods and situations ("something light about friendship"),
+    not in genres, cast lists or keywords.
+  - Content is spread across many platforms, each with a different access model
+    (subscription, free with ads, rent, buy).
+  - Viewers often want something in specific languages (Kannada, Hindi, Tamil,
+    Telugu, Malayalam, English and others).
+  - Practical limits matter: how much time they have and what they are willing
+    to pay.
+
+Most search tools fail on at least one of these. They also tend to invent
+titles or show stale or unofficial (pirated) sources.
+
+
+--------------------------------------------------------------------------------
+2. PROBLEM
+--------------------------------------------------------------------------------
+
+Build an app called "Movie Buddy" that takes a natural-language request about
+the kind of movie or series a user wants and returns a short list of fitting
+titles, each with clear details and the legal places in India to watch it.
+
+Every recommendation MUST come only from the provided dataset of 3,000 titles.
+The app must never invent, guess or add titles from outside that dataset.
+
+
+--------------------------------------------------------------------------------
+3. INPUT
+--------------------------------------------------------------------------------
+
+A free-text query in plain language. The query can combine any of:
+
+  - Vibe / mood / theme   e.g. light, feel-good, dark, emotional, friendship,
+                          family, thriller, romance, coming-of-age
+  - Language(s)           e.g. Kannada, Hindi, Tamil, Telugu, Malayalam,
+                          English, Korean, etc. (one or more, "X or Y")
+  - Format                movie, series, or either
+  - Length                runtime limit for movies (e.g. "under 2 hours"),
+                          season/episode limit for series
+  - Cost / access         free, subscription, rent, buy, or a specific platform
+  - Other hints           year/era, rating threshold, etc.
+
+Example query:
+
+  "Something light about friendship, Kannada or Hindi, under 2 hours,
+   free to watch."
+
+
+--------------------------------------------------------------------------------
+4. OUTPUT
+--------------------------------------------------------------------------------
+
+Up to 5 titles from the dataset, best match first. For each title show:
+
+  Field                  Description
+  ---------------------  -------------------------------------------------------
+  Title                  Name of the movie or series
+  Type                   Movie or Series
+  Year                   Release year (first-season year for a series)
+  Language               Original language(s)
+  Runtime / Seasons      Runtime in minutes for a movie; number of seasons
+                         for a series
+  Rating                 Rating as given in the dataset
+  Hook                   A one-line hook describing the title
+  Why it matches         A short reason tying the title to the user's request
+                         (vibe, language, length, cost)
+  Where to watch         Each streaming platform in India with its access type:
+                         Subscription / Free / Rent / Buy
+  Availability checked   The date the platform availability was last checked
+
+Example output shape (illustrative only - real values come from the dataset):
+
+  1. <Title>  (Movie, <Year>, <Language>, <Runtime> min, Rating <x.x>)
+     Hook        : <one-line hook>
+     Why it fits : Light, friendship-centred story in <Language>, <Runtime>
+                   min, free to stream.
+     Watch on    : <Platform A> - Free
+                   <Platform B> - Subscription
+     Checked on  : <YYYY-MM-DD>
+
+
+--------------------------------------------------------------------------------
+5. FUNCTIONAL REQUIREMENTS
+--------------------------------------------------------------------------------
+
+FR1  Dataset only
+     Recommend only titles that exist in the 3,000-title dataset. No made-up
+     titles, years, ratings or platforms.
+
+FR2  Understand the request
+     Parse the free-text query into vibe/theme, languages, format, length,
+     access/cost and any other filters.
+
+FR3  Hard filters
+     Strictly respect explicit constraints: language, movie vs series,
+     runtime/season limits, and access type (e.g. "free" means at least one
+     Free option in India).
+
+FR4  Vibe matching
+     Rank the remaining titles by how well they match the mood and theme of
+     the request.
+
+FR5  Result size
+     Return at most 5 titles. Return fewer if fewer titles truly match.
+
+FR6  Full details per title
+     Show every field listed in Section 4 for each recommendation.
+
+FR7  Legal streaming in India only
+     List only legal platforms available in India, each with its access type
+     (Subscription, Free, Rent, Buy) and the date availability was checked.
+
+FR8  Explain the match
+     Give a short, specific "why it matches" for each pick, based on the
+     user's request and the title's data.
+
+FR9  No or few matches
+     If nothing fits, say so clearly and suggest which constraint to relax
+     (for example: add a language, allow rent, raise the time limit).
+
+FR10 Multilingual coverage
+     Support Indian languages (Kannada, Hindi, Tamil, Telugu, Malayalam and
+     others in the dataset) as well as international languages.
+
+
+--------------------------------------------------------------------------------
+6. NON-FUNCTIONAL REQUIREMENTS
+--------------------------------------------------------------------------------
+
+NFR1 Accuracy      Every detail shown must match the dataset exactly.
+NFR2 Transparency  Always show the availability-checked date so users know how
+                   current the streaming info is.
+NFR3 Legality      Never link to or mention unofficial or pirated sources.
+NFR4 Speed         Answers should come back quickly enough for a chat-like
+                   experience.
+NFR5 Usability     Results must be easy to scan on mobile and desktop.
+NFR6 Maintainable  The dataset (titles and availability) can be refreshed
+                   without code changes.
+
+
+--------------------------------------------------------------------------------
+7. DATA
+--------------------------------------------------------------------------------
+
+Source: the provided dataset of 3,000 titles (movies and series) across Indian
+and international languages.
+
+Expected fields per title (at minimum):
+
+  - Title, Type (movie/series), Year, Language(s)
+  - Runtime (movies) or Number of seasons (series)
+  - Rating
+  - Genre / tags / mood descriptors and a short synopsis or hook
+  - Streaming availability in India: platform, access type
+    (Subscription / Free / Rent / Buy), and date availability was checked
+
+
+--------------------------------------------------------------------------------
+8. CONSTRAINTS AND ASSUMPTIONS
+--------------------------------------------------------------------------------
+
+  - The dataset is the single source of truth for titles and availability.
+  - Availability is India-specific.
+  - "Free" means free to stream legally (with or without ads), not pirated.
+  - "Under N hours" applies to movie runtime; for series it is interpreted
+    using seasons/episode length if the dataset allows.
+  - When the user gives several languages ("Kannada or Hindi"), a title in
+    any one of them qualifies.
+
+
+--------------------------------------------------------------------------------
+9. OUT OF SCOPE
+--------------------------------------------------------------------------------
+
+  - Recommending titles not in the dataset.
+  - Live scraping of streaming platforms (unless added later as a data refresh
+    step).
+  - Playing or hosting video content.
+  - Regions outside India.
+
+
+--------------------------------------------------------------------------------
+10. SUCCESS CRITERIA
+--------------------------------------------------------------------------------
+
+  - 100% of recommended titles exist in the dataset.
+  - All hard constraints in the query (language, format, length, access type)
+    are met by every returned title.
+  - Every result shows all required fields, including platform, access type
+    and the availability-checked date.
+  - Users find the "why it matches" reasons relevant to their request.
+  - The app handles "no match" cases gracefully with helpful suggestions.
+
+================================================================================
+                                  END
+================================================================================

@@ -1,0 +1,19 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Staging / temporary ingestion files
+artifacts/*.tmp
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
